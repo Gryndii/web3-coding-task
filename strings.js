@@ -7,7 +7,11 @@ const replaceToI = (str) => {
   const result = str.split("");
 
   for (let i = 0; i < result.length; i++) {
-    if (result[i] === "i" && (result[i - 1] === " " || result[i + 1] === " ")) {
+    if (
+      result[i] === "i" &&
+      (i === 0 || result[i - 1] === " ") &&
+      (i === result.length - 1 || result[i + 1] === " ")
+    ) {
       result[i] = "I";
     }
   }
