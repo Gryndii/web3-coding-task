@@ -15,26 +15,45 @@
 //           (the last item becomes tickle-me-pink-2)
 
 var crayola1990 = [
-    'Scarlet',
-    'Sunset Orange',
-    'Macaroni and Cheese',
-    "Robin's Egg Blue",
-    '  Wild Blue Yonder ',
-    "Purple Mountains' Majesty",
-    'Tickle Me Pink',
-    'Pink  Sherbert',
-    'Jazzberry Jam',
-    'Granny Smith Apple',
-    'Mango Tango',
-    'TICKLE ME PINK',
+  "Scarlet",
+  "Sunset Orange",
+  "Macaroni and Cheese",
+  "Robin's Egg Blue",
+  "  Wild Blue Yonder ",
+  "Purple Mountains' Majesty",
+  "Tickle Me Pink",
+  "Pink  Sherbert",
+  "Jazzberry Jam",
+  "Granny Smith Apple",
+  "Mango Tango",
+  "TICKLE ME PINK",
 ];
 
 function slugify(names) {
-    // TODO
+  const slugMap = new Map();
+
+  const result = names.map((name) => {
+    const slug = name
+      .toLowerCase()
+      .trim()
+      .replaceAll("'", "")
+      .split(/\s+/)
+      .join("-");
+
+    if (slugMap.has(slug)) {
+      const count = slugMap.get(slug) + 1;
+      slugMap.set(slug, count);
+      return `${slug}-${count}`;
+    } else {
+      slugMap.set(slug, 1);
+      return slug;
+    }
+  });
+
+  return result;
 }
 
 console.log(slugify(crayola1990));
-
 
 // ***** HINTS *******
 // Remember strings are immutable but the value of a variable can be adjusted as often as needed.
