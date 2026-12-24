@@ -10,6 +10,7 @@ var me = {
 me.name = "Roman Gryndii";
 me.age = 31;
 me["hair color"] = "black";
+me.city = "Kyiv";
 
 // 2. Iterate over the object and print the property (key) names.
 //    Expected: name, age, hair color, city (order may vary)
